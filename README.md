@@ -1,73 +1,39 @@
-# React + TypeScript + Vite
+# Capstone Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Description
+The Capstone Application is a role-based leave management system designed for employees and HR personnel. Employees can submit leave requests, while HR users can view, approve, or deny these requests. The application ensures data persistence using `localStorage` and provides a user-friendly interface for managing leave requests and employee data.
 
-Currently, two official plugins are available:
+## Features
+- **Employee Portal**:
+  - Submit leave requests with details such as leave type, start date, end date, and reason.
+  - View the status of submitted leave requests (Pending, Approved, Denied).
+- **HR Portal**:
+  - View all submitted leave requests.
+  - Approve or deny leave requests.
+  - Manage employee data (add, edit, delete employees).
+- **Data Persistence**:
+  - All data is stored in `localStorage` to ensure it persists across sessions.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### Using the Application
+- **Employee Role**:
+  1. Navigate to the Employee Portal.
+  2. Submit a leave request using the provided form.
+  3. View the status of your leave requests in the "My Leave Requests" section.
+- **HR Role**:
+  1. Navigate to the HR Portal.
+  2. View all submitted leave requests in the "Approve Leave Requests" section.
+  3. Approve or deny leave requests using the respective buttons.
+  4. Manage employee data in the "Employee List" section.
 
-## React Compiler
+## Technologies Used
+- **Frontend**: React, TypeScript
+- **Styling**: Tailwind CSS
+- **State Management**: React Hooks
+- **Data Persistence**: `localStorage`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Future Enhancements
+- Add authentication and role-based access control.
+- Integrate a backend for centralized data storage.
+- Add notifications for employees when their leave requests are approved or denied.
 
-## Expanding the ESLint configuration
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
